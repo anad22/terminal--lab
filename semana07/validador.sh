@@ -1,55 +1,61 @@
 #!/bin/bash
-# validador.sh - Valida una ruta y devuelve un codigo distinto por cada fallo
+# validador.sh - Valida una o varias rutas
 # Autor: Dana Pacheco Cartagena
 # Fecha: 2026-11-28
-# Uso: ./validador.sh <ruta>
-# Codigos: 0 exito, 1 no existe, 2 uso incorrecto, 3 sin lectura,
-# 4 tipo desconocido
+# Uso: ./validador.sh <ruta1> [ruta2 ...]
+# Codigos: 0 exito, 1 no existe, 2 uso incorrecto,
+# 3 sin lectura, 4 tipo desconocido
 
 set -euo pipefail
 
 uso() {
-    echo "Uso: $0 <ruta>" >&2
+    echo "Uso: $0 <ruta1> [ruta2 ...]" >&2
     exit 2
 }
 
-# Exige exactamente un argumento
-[[ $# -eq 1 ]] || uso
+[[ $# -ge 1 ]] || uso
 
-RUTA="$1"
+PEOR=0
 
-# -L va primero: un enlace roto no cumple -e y quedaria como "no existe"
-if [[ -L "$RUTA" ]]; then
-    echo "Es enlace simbolico: $RUTA"
-    ls -l "$RUTA"
-    exit 0
-fi
+for RUTA in "$@"; do
+    echo "=== Revisando: $RUTA ==="
 
-if [[ ! -e "$RUTA" ]]; then
-    echo "No existe: $RUTA" >&2
-    exit 1
-fi
+    CODIGO=0
 
-if [[ -d "$RUTA" ]]; then
-    echo "Es directorio: $RUTA"
-    ls -ld "$RUTA"
-    exit 0
-fi
+    if [[ -L "$RUTA" ]]; then
+        echo "Es enlace simbolico: $RUTA"
+        ls -l "$RUTA"
 
-if [[ -f "$RUTA" ]]; then
-    echo "Es archivo regular: $RUTA"
+    elif [[ ! -e "$RUTA" ]]; then
+        echo "No existe: $RUTA" >&2
+        CODIGO=1
 
-    if [[ ! -r "$RUTA" ]]; then
-        echo "Sin permiso de lectura: $RUTA" >&2
-        exit 3
+    elif [[ -d "$RUTA" ]]; then
+        echo "Es directorio: $RUTA"
+        ls -ld "$RUTA"
+
+    elif [[ -f "$RUTA" ]]; then
+        echo "Es archivo regular: $RUTA"
+
+        if [[ ! -r "$RUTA" ]]; then
+            echo "Sin permiso de lectura: $RUTA" >&2
+            CODIGO=3
+        else
+            ls -l "$RUTA"
+            wc -l "$RUTA"
+            [[ -s "$RUTA" ]] || echo "(archivo vacio)"
+        fi
+
+    else
+        echo "Tipo desconocido: $RUTA" >&2
+        CODIGO=4
     fi
 
-    ls -l "$RUTA"
-    wc -l "$RUTA"
-    [[ -s "$RUTA" ]] || echo "(archivo vacio)"
-    exit 0
-fi
+    if [[ "$CODIGO" -gt "$PEOR" ]]; then
+        PEOR="$CODIGO"
+    fi
+done
 
-# No fue enlace, ni directorio, ni archivo regular
-echo "Tipo desconocido: $RUTA" >&2
-exit 4
+echo "Peor codigo encontrado: $PEOR"
+exit "$PEOR"
+
