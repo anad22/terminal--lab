@@ -1,0 +1,2 @@
+# Fragmento agregado a ~/.bashrc para respaldar-trabajo
+export PAHT="$HOME/bin:$PATH"
