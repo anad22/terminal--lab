@@ -1,0 +1,26 @@
+=== Sistema ===
+Linux Anad 5.15.153.1-microsoft-standard-WSL2 #1 SMP Fri Mar 29 23:14:13 UTC 2024 x86_64 x86_64 x86_64 GNU/Linux
+PRETTY_NAME="Ubuntu 24.04.1 LTS"
+NAME="Ubuntu"
+VERSION_ID="24.04"
+VERSION="24.04.1 LTS (Noble Numbat)"
+VERSION_CODENAME=noble
+up 8 hours, 52 minutes
+               total        used        free      shared  buff/cache   available
+Mem:           3.8Gi       563Mi       3.0Gi       4.5Mi       349Mi       3.2Gi
+=== Usuario ===
+anad
+uid=1000(anad) gid=1000(anad) groups=1000(anad),4(adm),20(dialout),24(cdrom),25(floppy),27(sudo),29(audio),30(dip),44(video),46(plugdev),100(users),107(netdev)
+anad adm dialout cdrom floppy sudo audio dip video plugdev users netdev
+=== Disco ===
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sdc       1007G  1.7G  954G   1% /
+rootfs          1.9G  2.2M  1.9G   1% /init
+none            1.9G     0  1.9G   0% /dev/shm
+tmpfs           4.0M     0  4.0M   0% /sys/fs/cgroup
+none            1.9G  520K  1.9G   1% /run
+none            1.9G     0  1.9G   0% /run/lock
+none            1.9G  520K  1.9G   1% /run/user
+drivers         440G  387G   53G  88% /usr/lib/wsl/drivers
+none            1.9G     0  1.9G   0% /usr/lib/wsl/lib
+12K	.
