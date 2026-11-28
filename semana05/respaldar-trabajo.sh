@@ -23,6 +23,9 @@ find . -type f -mtime "-${DIAS}" \
 ! -name "*.tmp" ! -name "*~" ! -path "./respaldos/*" -print0 \
 | tar --null -czf "$RUTA" --files-from=-
 
+# Extension opcional: borrar respaldos de mas de 30 dias
+find "$DEST" -type f -name "respaldo-*.tar.gz" -mtime +30 -print -delete
+
 # Informe
 CUENTA=$(tar -tzf "$RUTA" | wc -l)
 TAM=$(du -h "$RUTA" | cut -f1)
