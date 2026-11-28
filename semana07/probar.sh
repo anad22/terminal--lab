@@ -22,9 +22,9 @@ probar() {
 }
 
 probar "Ruta inexistente" 1 ./no-existe
-probar "Directorio" 0 ./datos/mi-dir
-probar "Archivo regular" 0 ./datos/archivo.txt
-probar "Archivo vacio" 0 ./datos/vacio.txt
-probar "Sin permiso" 3 ./datos/sin-lectura.txt
+probar "Directorio" 0 ./dato/mi-dir
+probar "Archivo regular" 0 ./dato/archivo.txt
+probar "Archivo vacio" 0 ./dato/vacio.txt
+probar "Sin permiso" 3 ./dato/sin-lectura.txt
 probar "Tipo desconocido" 4 /dev/null
 probar "Sin argumentos" 2
