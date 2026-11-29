@@ -22,7 +22,14 @@ source "$SCRIPT_DIR/lib/tareas.sh"
 
 while true; do
     echo ""
-    echo "1) Listar 2) Agregar 3) Completar 4) Eliminar 5) Salir"
+    echo "===== GESTOR DE TAREAS ====="
+    echo "1) Listar todas las tareas"
+    echo "2) Agregar tarea"
+    echo "3) Completar tarea"
+    echo "4) Eliminar tarea"
+    echo "5) Mostrar solo tareas pendientes"
+    echo "6) Salir"
+
     read -rp "Opcion: " op
 
     case "$op" in
@@ -30,7 +37,8 @@ while true; do
         2) agregar_tarea || true ;;
         3) completar_tarea || true ;;
         4) eliminar_tarea || true ;;
-        5) echo "Hasta luego."; exit 0 ;;
+        5) listar_pendientes ;;
+        6) echo "Hasta luego."; exit 0 ;;
         *) echo "Opcion invalida: $op" >&2 ;;
     esac
 done
